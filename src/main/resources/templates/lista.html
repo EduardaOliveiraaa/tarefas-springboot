@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista de Tarefas</title>
+    <style>
+        .ativo{
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+
+
+<body>
+
+<h1>Lista de Tarefas</h1>
+<p>
+    Você tem <b th:text="${total}"></b> tarefas
+    (<span th:text="${pendentes}"></span> pendentes,
+    <span th:text="${concluidas}"></span> concluídas)
+</p>
+<h3>Filtros</h3>
+
+<a th:href="@{/tarefas}"
+   th:classappend="${filtro == null} ? 'ativo' : ''">
+    Todas
+</a> |
+
+<a th:href="@{/tarefas(filtro='pendentes')}"
+   th:classappend="${filtro == 'pendentes'} ? 'ativo' : ''">
+    Pendentes
+</a> |
+
+<a th:href="@{/tarefas(filtro='concluidas')}"
+   th:classappend="${filtro == 'concluidas'} ? 'ativo' : ''">
+    Concluídas
+</a>
+
+<p th:text="'Filtro atual: ' + ${filtro}"></p>
+
+</body>
+</html>
